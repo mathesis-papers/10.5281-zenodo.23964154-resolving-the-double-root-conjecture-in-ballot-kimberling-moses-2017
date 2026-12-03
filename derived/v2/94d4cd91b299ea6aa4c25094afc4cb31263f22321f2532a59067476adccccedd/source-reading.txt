@@ -1,0 +1,332 @@
+                    Resolving the double-root conjecture in
+                      Ballot–Kimberling–Moses (2017),
+                           Section 5, Table 5, p. 23
+                         Haobo Ma                             Wenlin Zhang
+                ChronoAI Pte Ltd, Singapore            National University of Singapore
+                                                        ChronoAI Pte Ltd, Singapore
+
+                                         3 November 2026
+
+
+                                              Abstract
+         We prove the conjectured recurrence for q(x) = x2 − 2x + 1 in Ballot–Kimberling–Moses, ( )
+     Section 5, Table 5, p. 23 (2017). The polynomial-form tree has generation sizes Gn = 1 + n2
+     for every n ≥ 0, so its recurrence with coeﬃcients (3, −3, 1) holds from n = 3. Coordinates
+     given by value and derivative at 1 give an exact shortest-path formula. The same counting
+     approach also proves the x2 −1 row’s eventual recurrence and corrects its printed value G3 = 4
+     to G3 = 3. A hexagonal-lattice argument proves the neighboring x2 − x + 1 row: Gn = 6n − 20
+     for n ≥ 6, with its recurrence starting at n = 8. We also count the generations modulo xm − 1
+     for every m ≥ 1.
+
+
+1    The polynomial-form tree
+Ballot, Kimberling and Moses deﬁne the polynomial-form tree T (q) by reducing the operations
+p 7→ p+1 and p 7→ xp modulo a ﬁxed monic polynomial q, starting from 0 and removing duplicates
+[1, Section 1, pp. 15–17]. Their Section 5 describes the table recurrences as conjectured eventual
+recurrences. We treat the double-root row of Table 5, where q = (x − 1)2 . The rows x2 − 1 and
+x2 − x + 1 admit comparably short distance proofs; we give both below. For context, the x2 − 2
+case was proved in Stoll’s 2015 answer [3], and the x2 − 3 case is covered by [1, Theorem 4.3].
+For the golden-ratio row x2 − x − 1, OEIS A252864 records Wiktorowicz’s proof in August 2026
+[5, 6]. These are prior proofs of diﬀerent rows. The double-root recurrence also has the pinned
+Lean proof described in the ﬁnal section.
+    For precision, work in R = Z[x]/((x − 1)2 ). Let Sn be the set of residues reachable by at most
+n operations. Thus S0 = {0} and
+
+                          Sn+1 = Sn ∪ {p + 1 : p ∈ Sn } ∪ {xp : p ∈ Sn }.
+
+Set g0 = {0}, gn = Sn \ Sn−1 for n ≥ 1, and Gn = |gn |. This agrees with ﬁrst-occurrence deletion
+in the source: replacing a duplicate preﬁx by an earlier occurrence cannot delay any subsequent
+residue, since both operations respect congruence. Choosing a diﬀerent parent among duplicates
+at the same depth changes edges, not generation sets.
+    Every residue has a unique representative
+
+                         p = a + b(x − 1),       (a, b) = (p(1), p0 (1)) ∈ Z2 .
+
+                                                   1
+Indeed, writing y = x−1 and reducing modulo y 2 gives exactly its constant and linear coeﬃcients.
+In these coordinates the operations are
+
+                              A(a, b) = (a + 1, b),           M (a, b) = (a, b + a).                 (1)
+
+The reachable pairs are (0, 0) and all (a, b) with a ≥ 1, b ≥ 0, as the proof below shows. These
+are polynomial residues, not just their values at 1: evaluation forgets b and gives the diﬀerent
+numeric tree T (1).
+
+
+2      Exact distances and the recurrence
+Theorem 1. For a ≥ 1 and b ≥ 0, the ﬁrst generation of a + b(x − 1) is
+                                                                 ⌈ ⌉
+                                                                  b
+                                                 d(a, b) = a +      .                                (2)
+                                                                  a
+The root has distance 0. For n ≥ 1, the complete generation is
+
+                                           ∪
+                                           n−1
+                        gn = {(n, 0)} ∪˙         {(a, b) : a(n − a − 1) < b ≤ a(n − a)}.             (3)
+                                           a=1
+
+Consequently, for every n ≥ 0,                                ( )
+                                                                 n
+                                                  Gn = 1 +         ,                                 (4)
+                                                                 2
+and for every n ≥ 3,
+                                        Gn = 3Gn−1 − 3Gn−2 + Gn−3 .                                  (5)
+       (0)    (1)
+Here    2    = 2 = 0.
+
+Proof. An operation word reaching (a, b) contains exactly a additions. If it has m multiplications,
+each increases the second coordinate by an integer between 0 and a. Hence b ≤ am, and its length
+is at least a + db/ae. Nonnegativity follows from (1); if a = 0, every operation is a multiplication
+of the root and b = 0.
+    For the reverse bound, divide b = at + s with t ≥ 0 and 0 ≤ s < a. If s = 0, apply A a times,
+then M t times. If s > 0, apply, in order, A s times, M once, A a − s times, and M t times.
+The endpoints are respectively (a, at) and (a, s + at), and the lengths are respectively a + t and
+a + t + 1. This proves (2) and reachability for every stated pair.
+    For d(a, b) = n, either a = n and b = 0, or 1 ≤ a < n and db/ae = n − a. The latter equality
+is exactly the interval in (3); it contains a integers. The intervals have diﬀerent ﬁrst coordinates,
+               ∑
+so Gn = 1 + n−1  a=1 a = 1 + n(n − 1)/2 for n ≥ 1. The root gives the same formula at n = 0. Its
+third ﬁnite diﬀerence vanishes, proving (5).
+
+    This gives G0 , . . . , G10 = 1, 1, 2, 4, 7, 11, 16, 22, 29, 37, 46, exactly the double-root row. The
+counts from n = 1 are the classical sequence A000124 with index shifted by one [2]; the tree
+identiﬁcation is the content of the distance argument.
+    The accumulated sets have the equally explicit description
+                                                                                       (    )
+                                 ∪
+                                 n
+                                                                                         n+1
+              Sn = {(0, 0)} ∪˙       {(a, b) : 0 ≤ b ≤ a(n − a)},        |Sn | = 1 + n +     .
+                              a=1
+                                                                                          3
+
+                                                          2
+The set formula follows directly from (2); the cardinality follows by summing a(n − a) + 1 over
+1 ≤ a ≤ n. Also, as a formal power series,
+                            ∑                  1      z2       1 − 2z + 2z 2
+                                  Gn z n =        +          =               .
+                            n≥0
+                                             1 − z (1 − z) 3     (1 − z)3
+                                                                                              (n)
+The series identity follows by expanding (1 − z)−3 , whose coeﬃcient of z n−2 is               2 .
+
+
+3    The neighboring row q(x) = x2 − 1
+Proposition 2. In Z[x]/(x2 − 1), use the same two operations and ﬁrst-occurrence generations.
+Then G0 = 1 and Gn = n for every n ≥ 1. In particular, Gn = 2Gn−1 − Gn−2 for all n ≥ 3. The
+Table 5 initial entry G3 = 4 for this row is 3 instead.
+
+Proof. Represent a residue uniquely by ux + v. The operations on (u, v) are (u, v) 7→ (u, v + 1)
+and (u, v) 7→ (v, u). Starting at (0, 0), all coordinates are nonnegative; each addition increases
+u + v by one and a multiplication preserves it. If u = 0, the distance to (0, v) is v. If u > 0,
+at least one multiplication is necessary, so the distance is at least u + v + 1. Adding u times,
+multiplying once, and adding v times attains this bound. Thus generation n ≥ 1 consists of (0, n)
+together with the n − 1 pairs satisfying u ≥ 1, v ≥ 0, u + v = n − 1. The recurrence follows
+from Gn = n at indices n, n − 1, n − 2 ≥ 1. At depth 3 the residues are exactly 3, 2x, x + 1: the
+candidate x2 equals the already present residue 1.
+
+Corollary 3. For the polynomial-form tree modulo xm −1, where m ≥ 1, write a reachable residue
+           ∑
+              j=0 cj x with cj∑≥ 0. Every such residue is reachable. For a nonzero residue, let
+uniquely as m−1       j
+
+r = max{j : cj > 0} and C = cj . Its distance is C + r. Consequently G0 = 1 and
+                            (        )
+                      ∑
+                      m−1
+                             n−1                           ∑                    ∑
+                                                                                m−1
+                                                                                       z r+1
+               Gn =                      (n ≥ 1),                Gn z n = 1 +                  .
+                      r=0
+                              r                            n≥0                  r=0
+                                                                                    (1 − z)r+1
+
+Here a binomial coeﬃcient is zero when r > n − 1. In particular, m = 3 has the same generation
+sizes as the double-root tree, at every depth, although the quotient polynomials diﬀer.
+
+Proof. Multiplication cyclically rotates the m coeﬃcients and addition increases their sum by
+one. Thus any word has exactly C additions. If it has fewer than r multiplications, every added
+unit has ﬁnal exponent less than r, even after reduction modulo m; this cannot produce cr > 0.
+Horner’s construction with r multiplications
+                                         (
+                                              and
+                                               )
+                                                   C( additions  attains C + r. For ﬁxed r, the
+                                                     n−1)
+condition C = n − r with cr ≥ 1 has C+r−1   r    =    r   solutions, by distributing C − 1 units
+into r + 1 positions. Summing over r gives the count and then the displayed formal generating
+function.
+
+
+4    The hexagonal row q(x) = x2 − x + 1
+Proposition 4. For q = x2 − x + 1, the ﬁrst eleven generation sizes are
+
+                            G0 , . . . , G10 = 1, 1, 2, 4, 7, 11, 16, 22, 28, 34, 40.
+
+
+
+
+                                                       3
+More precisely, G0 = 1 and, for n ≥ 1,
+                                  ∑
+                                  5                ∑
+                                                   5
+                          Gn =          1n≥j+1 +       (n − j − 1)+ + (n − 6)+ ,                   (6)
+                                  j=0              j=1
+
+where t+ = max(t, 0). Hence Gn = 6n − 20 for n ≥ 6 and Gn = 2Gn−1 − Gn−2 for every n ≥ 8;
+this onset is sharp.
+Proof. Identify a + bx with (a, b). Since x2 = x − 1 and x6 = 1, the successive powers of x are
+the six rays generated by
+                             e0 = (1, 0),      e1 = (0, 1),     e2 = (−1, 1),
+                             e3 = (−1, 0), e4 = (0, −1), e5 = (1, −1).
+
+Every nonzero integer pair lies either on exactly one ray tej (t ≥ 1) or strictly between two
+successive rays, in the form sej + tej+1 (s, t ≥ 1), with indices taken modulo 6. Indeed the six
+cones partition the plane and every adjacent determinant is 1, so the coeﬃcients are integers and
+unique. On each cone,
+                                  L(a, b) = max{|a|, |b|, |a + b|}
+is the sum of those coeﬃcients. This is a norm and L(ej ) = 1.
+    A word with h additions and k multiplications represents its endpoint as a sum of h vectors
+from e0 , . . . , ek , with subscripts reduced modulo 6. Therefore h ≥ L(a, b). Conversely a sum
+using powers through xk can be formed by Horner’s construction in h + k steps. For rays ej with
+0 ≤ j ≤ 4, a nonzero multiple cannot lie in the cone generated by the preceding rays. The same
+holds for the strict sector between ej and ej+1 , for 0 ≤ j ≤ 3, when only rays through ej are
+allowed. Thus the exact distances are t + j on these rays and s + t + j + 1 in these four strict
+sectors: the cone restriction and norm give the lower bounds, and the adjacent representations
+give attaining words.
+    The remaining ray te5 and the two remaining strict sectors have negative second coordinate.
+At least four multiplications are needed, because e0 , . . . , e3 have nonnegative second coordinate.
+If there are at least ﬁve, the norm bound gives length at least L + 5. With exactly four, write
+the endpoint either as te5 , or as se4 + te5 , or as se5 + te0 . In each case the linear functional
+F (a, b) = a − b has value at least L + 1, whereas F (ej ) ≤ 1 for 0 ≤ j ≤ 4. Hence at least L + 1
+additions are needed, again giving length at least L + 5. The adjacent representations with ﬁve
+multiplications attain this bound. We have therefore obtained t + 5 on the last ray and s + t + 5
+in each of the last two strict sectors.
+    At depth n, ray j contributes 1n≥j+1 . A strict sector of oﬀset r contributes (n − r − 1)+ , since
+s + t = n − r with s, t ≥ 1. The six oﬀsets are 1, 2, 3, 4, 5, 5, proving (6). Its terms sum to 6n − 20
+for n ≥ 6. The recurrence follows for n ≥ 8; at n = 7 its discrepancy is 22 − 2 · 16 + 11 = 1,
+proving sharpness.
+
+Corollary 5. For the hexagonal row the formal generating function is
+                         ∑                1 − z + z2 + z3 + z4 + z5 + z6 + z7
+                               Gn z n =                                       .
+                         n≥0
+                                                        (1 − z)2
+
+Proof. Multiply the series by (1 − z)2 . The coeﬃcient at n is Gn − 2Gn−1 + Gn−2 , taking
+negative subscripts as zero. Proposition 4 gives the displayed coeﬃcients through n = 7 and zero
+thereafter.
+
+                                                         4
+5    Coverage and veriﬁcation
+The main theorem settles the individual double-root row, not a family obtained by varying its
+polynomial. The source’s numbered Conjectures 1 and 6 have parameters strictly beyond the
+boundary k = 2; the present result does not remove those restrictions or prove those families. The
+following table accounts individually for the rows of Tables 5 and 6 and the numbered conjectures.
+“Not covered” records the scope of these arguments, rather than a claim that the item is still
+open. The x2 + 1 example in Section 3 already has the source’s written count Gn = √4n − 9
+for n ≥ 4. The cross-referenced MathOverﬂow question [3] has Stoll’s 2015 proof for 2 and
+Wiktorowicz’s August 2026 answer for the golden ratio. Its broader question about other r is not
+settled by these examples. The stronger
+                                  √              inequality suggested in Meyerowitz’s answer [4] has
+                                          strict √
+a small counterexample: for the√ 2 tree, ℓ(2 2) = ℓ(3) = 3. Both endpoints have a three-step
+word, and neither is in {0, 1, 2, 2}, the complete set reached in at√most two steps. This√ is the
+equality case j = 1, b = 0 of that answer’s comparison ℓ(b + (j + 1) 2) ≤ ℓ(2j + 1 + b 2).
+
+ Source item in [1]                           Coverage here
+ Table 5, x − 2x + 1, p. 23
+           2
+                                              Proved: all generation sets and counts, recurrence from
+                                              n = 3.
+ Table 5, x2 − 1, p. 23                       Refuted-and-corrected: printed G3 = 4 is 3; proved
+                                              Gn = n for n ≥ 1.
+ Table 5, x2 − x + 1                          Proved: Proposition 4, recurrence from 8.
+ Table 5, x2 − 2                              Prior proof cited: Stoll (2015); source Theorem 4.3.
+ Table 5, x2 − 3                              Prior proof cited: source Theorem 4.3.
+ Table 5, x2 − x − 1                          Prior proof: Wiktorowicz [6], Gn = Gn−1 + Gn−3 for
+                                              n ≥ 12.
+ Table 5, x2 − 4                              Not covered.
+ Table 5, x2 − 3x + 1                         Not covered.
+ Table 5, x2 − 4x + 1                         Not covered.
+ Table 5, x2 − 5x + 1                         Not covered.
+ Table 5, x2 − 3x − 1                         Not covered.
+ Table 5, x2 − 5x − 1                         Not covered.
+ Table 5, x2 − 2x − 1                         Not covered.
+ Table 5, x2 − 4x − 1                         Not covered.
+ Table 5, x2 − 6x − 1                         Not covered.
+ Table 6, x2 − 3x + 2, p. 24                  Not covered.
+ Table 6, x2 − 4x + 2                         Not covered.
+ Table 6, x2 − 5x + 2                         Not covered.
+ Table 6, x2 − 6x + 2                         Not covered.
+ Table 6, x2 − 4x + 3                         Not covered.
+ Table 6, x2 − 5x + 3                         Not covered.
+ Table 6, x2 − 6x + 3                         Not covered.
+ Table 6, x2 − 7x + 3                         Not covered.
+ Conjecture 1, x2 − kx + 1, k > 2             Not covered.
+ Conjecture 2, x2 − (2k + 1)x − 1, k > 0      Not covered.
+ Conjecture 3, x2 − 2kx − 1, k > 1            Not covered.
+ Conjecture 4, x2 − kx + 2, k > 3             Not covered.
+ Conjecture 5, x2 − kx + 3, k > 4             Not covered.
+ Conjecture 6, x2 − kx + (k − 1), k > 2       Not covered.
+ Section 1, Theorem 1.1                       Prior proof cited: the source’s universal tree.
+ Section 3, T (i)                             Prior proof cited: Gn = 4n − 9 for n ≥ 4.
+ Section 4, Theorem 4.3 and composition re-   Prior proofs cited in the source; no new composition
+ marks                                        result here.
+
+
+                                                 5
+ Source item in [1]                          Coverage here
+ Section 6, Theorems 6.1–6.2 and Table 7     Not covered; the source states these recurrences.
+ MathOverﬂow 195207, Stoll’s general-r ex-   Not covered.
+ pectation                                                             √
+ MathOverﬂow answer 195264, strict prede-    Refuted-and-corrected: ℓ(2 2) = ℓ(3) = 3.
+ cessor inequality
+
+
+   The pinned Lean source deﬁnes the children by monic polynomial remainders and generations
+by successive accumulated-set diﬀerences. In the namespace
+                           D5.S3.Combinatorics.PolynomialTrees.
+                         BallotKimberlingMosesDoubleRootGeneration
+
+the declaration result : claim proves the eventual recurrence (5), with witness N = 3. The
+source-local lemma seen_spec establishes the reachable sets; generation_succ_spec establishes
+the generation intervals; G_sum establishes the triangular-sum count. The shortest-path formula,
+generating functions, accumulated-set cardinality, Propositions 2 and 4, and Corollary 3 have
+written proofs here. The accompanying verify.py checks exact polynomial remainders, pair
+coordinates, complete generation sets, distances, counts, and recurrences through depth 80 for
+the three quadratic polynomials. It checks the cyclic-quotient formulas for 1 ≤ m ≤ 6 through
+depth 16. These ﬁnite checks are separate from the proofs for arbitrary depth.
+
+
+References
+[1] C. Ballot, C. Kimberling and P. J. C. Moses, Linear Recurrences Originating From Polynomial
+    Trees, The Fibonacci Quarterly 55(5) (2017), 15–27. doi:10.1080/00150517.2017.12427731.
+    Journal text.
+
+[2] OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A000124, accessed 3
+    November 2026.
+
+[3] M. Stoll, answer to C. Kimberling, A possibly surprising appearance of Lucas numbers, Math-
+    Overﬂow, 30 January 2015. Question and answers.
+
+[4] A. Meyerowitz, answer to C. Kimberling, A possibly surprising appearance of Lucas numbers,
+    MathOverﬂow, 30 January 2015. Answer 195264.
+
+[5] OEIS Foundation Inc., A252864, proof sketch by R. Wiktorowicz ﬁrst posted 14 August 2026
+    (revision 35), with revised proof text dated 24 August 2026; accessed 3 November 2026.
+
+[6] R. Wiktorowicz, oeis-lean: machine-checked proofs of OEIS conjectures in Lean 4, version
+    1.0.0, 25 August 2026. doi:10.5281/zenodo.22092442.
+
+© 2026 Haobo Ma and Wenlin Zhang. Licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0).
+
+
+
+
+                                                6
+
